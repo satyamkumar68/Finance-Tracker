@@ -1,12 +1,12 @@
-# 💰 Finance Tracker
+# Finance Tracker
 
-A modern personal finance dashboard built with **React**, **Recharts**, and **Tailwind CSS v4**. Track transactions, manage budgets, analyze spending, and monitor accounts — all in a sleek dark-mode UI.
+Track spending across accounts, compare income with expenses and check monthly budgets in a React dashboard. Charts use Recharts and the interface uses Tailwind CSS.
 
-![Dashboard Preview](https://img.shields.io/badge/React-19-blue?logo=react) ![Vite](https://img.shields.io/badge/Vite-7-purple?logo=vite) ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-4-blue?logo=tailwindcss)
+**Data storage** — Transactions stay in this browser’s local storage. Clearing site data removes them.
 
----
+[Run locally](#quick-start) · [Project structure](#project-structure)
 
-## ✨ Features
+## Features
 
 - **📊 Dashboard** — KPI cards (balance, income, expenses, savings rate), area/bar/pie charts, recent transactions
 - **💸 Transactions** — Add, edit, delete with search, sort, filter, and pagination
@@ -19,10 +19,10 @@ A modern personal finance dashboard built with **React**, **Recharts**, and **Ta
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) (v18+)
+- [Node.js](https://nodejs.org/) (use Node.js 22.12+ for Vite 7)
 
 ### Run the Project
 
@@ -33,6 +33,8 @@ run.bat
 
 **Option 2 — Terminal:**
 ```bash
+git clone https://github.com/satyamkumar68/Finance-Tracker.git
+cd Finance-Tracker
 npm install
 npm run dev
 ```
@@ -41,7 +43,7 @@ Open **http://localhost:5173** in your browser.
 
 ---
 
-## 🏗️ Project Structure
+## Project Structure
 
 ```
 ├── components/
@@ -72,7 +74,7 @@ Open **http://localhost:5173** in your browser.
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Technology | Purpose |
 |---|---|
@@ -83,7 +85,7 @@ Open **http://localhost:5173** in your browser.
 
 ---
 
-## 📜 Available Scripts
+## Available Scripts
 
 | Command | Description |
 |---|---|
@@ -93,6 +95,6 @@ Open **http://localhost:5173** in your browser.
 
 ---
 
-## 📄 License
+## License
 
 ISC
