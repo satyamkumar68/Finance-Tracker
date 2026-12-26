@@ -1,100 +1,49 @@
-# Finance Tracker
+![Finance Tracker](docs/cover.svg)
 
-Track spending across accounts, compare income with expenses and check monthly budgets in a React dashboard. Charts use Recharts and the interface uses Tailwind CSS.
+Explore monthly spending, manage category budgets and move funds between sample accounts. The dashboard runs entirely in your browser.
 
-**Data storage** — Transactions stay in this browser’s local storage. Clearing site data removes them.
+**[Launch the interactive demo →](https://satyamkumar68.github.io/satyamkumar68/finance/)** &nbsp; · &nbsp; [Run locally](#run-locally) &nbsp; · &nbsp; [Tests](finance.test.mjs)
 
-[Run locally](#quick-start) · [Project structure](#project-structure)
+![React dashboard with sample balances, spending charts and recent transactions](docs/dashboard.jpg)
 
-## Features
+## A one-minute tour
 
-- **📊 Dashboard** — KPI cards (balance, income, expenses, savings rate), area/bar/pie charts, recent transactions
-- **💸 Transactions** — Add, edit, delete with search, sort, filter, and pagination
-- **🎯 Budgets** — Create categories with limits, animated progress bars, color-coded spending alerts
-- **📈 Analytics** — 12-month income vs expenses trend, category breakdown, savings over time
-- **🏦 Accounts** — Manage multiple accounts, inter-account transfers, net worth tracker
-- **🌍 Multi-Currency** — 12 currencies (USD, EUR, GBP, INR, JPY, CNY, AUD, CAD, BRL, KRW, CHF, AED) with locale-aware formatting
-- **💾 Persistent Data** — All data saved to `localStorage` and survives page refreshes
-- **📱 Responsive** — Full mobile support with adaptive navigation
+1. Open **Transactions** and add a fictional food expense for today.
+2. Go to **Budgets** to see how the expense changes this month’s food spending.
+3. Open **Analytics** and compare income with expenses over the last 12 months.
+4. Refresh the page. The transaction should still be there.
 
----
+> [!NOTE]
+> Use sample information only. The app saves data in this browser’s local storage. It has no bank connection or cross-device sync. Clearing site data removes saved changes.
 
-## Quick Start
+## How a transaction reaches the chart
 
-### Prerequisites
-- [Node.js](https://nodejs.org/) (use Node.js 22.12+ for Vite 7)
+| Step | Implementation | Design choice |
+| --- | --- | --- |
+| Start | [Seed data](data/seedData.js) | A first visit opens with sample accounts and transactions. |
+| Update | [Reducer](state/financeReducer.js) | One reducer handles transactions, transfers and budget edits. |
+| Persist | [React context](state/FinanceContext.jsx) | The provider stores state under `finance-tracker-data`. |
+| Display | [Analytics](views/AnalyticsView.jsx) | Recharts renders the spending breakdown and trends. |
 
-### Run the Project
+## Run locally
 
-**Option 1 — Double-click:**
-```
-run.bat
-```
+Use Node.js 24 and npm.
 
-**Option 2 — Terminal:**
-```bash
+```sh
 git clone https://github.com/satyamkumar68/Finance-Tracker.git
 cd Finance-Tracker
-npm install
+npm ci
 npm run dev
 ```
 
-Open **http://localhost:5173** in your browser.
+Open the URL printed by Vite, usually [localhost:5173](http://localhost:5173).
 
----
+## Verify changes
 
-## Project Structure
-
-```
-├── components/
-│   ├── Icons.jsx              # SVG icon components
-│   └── ui/
-│       ├── Card.jsx           # Reusable card component
-│       └── KPICard.jsx        # Dashboard KPI card
-├── data/
-│   └── seedData.js            # Demo data generators
-├── state/
-│   ├── financeReducer.js      # Reducer (all actions)
-│   └── FinanceContext.jsx     # React Context + localStorage
-├── utils/
-│   └── helpers.js             # Utilities + currency list
-├── views/
-│   ├── DashboardView.jsx      # Dashboard with charts
-│   ├── TransactionsView.jsx   # Transaction CRUD + filters
-│   ├── BudgetsView.jsx        # Budget management
-│   ├── AnalyticsView.jsx      # Analytics charts
-│   └── AccountsView.jsx       # Accounts + transfers
-├── App.jsx                    # Root with FinanceProvider
-├── FinanceTracker.jsx         # Layout shell + navigation
-├── index.css                  # Global styles + animations
-├── index.html                 # Entry point
-├── vite.config.js             # Vite + Tailwind config
-└── run.bat                    # One-click launcher
+```sh
+node --test finance.test.mjs
+npm run build
+npm run preview
 ```
 
----
-
-## Tech Stack
-
-| Technology | Purpose |
-|---|---|
-| **React 19** | UI components & state management |
-| **Recharts** | Charts & data visualization |
-| **Tailwind CSS 4** | Utility-first styling |
-| **Vite 7** | Build tool & dev server |
-
----
-
-## Available Scripts
-
-| Command | Description |
-|---|---|
-| `npm run dev` | Start development server |
-| `npm run build` | Build for production |
-| `npm run preview` | Preview production build |
-
----
-
-## License
-
-ISC
+The [tests](finance.test.mjs) check transfer balances, removal of sample entries and the add–edit–delete cycle. The [workflow](.github/workflows/dashboard.yml) also builds the production bundle. Browser persistence is a separate manual check in the tour above.
